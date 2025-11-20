@@ -1,0 +1,130 @@
+:root {
+  --bg-primary: #0d1f23;
+  --bg-secondary: #132e35;
+  --bg-accent: #2d4a53;
+  --text-primary: #afb3b7;
+  --text-secondary: #69818d;
+  --border-color: #5a636a;
+  --transition-fast: 180ms ease;
+}
+
+/* reset/utility */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Outfit", sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* header */
+header {
+  background-color: var(--bg-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.Title h1 {
+  font-size: 1.5rem;
+}
+
+/* nav desktop */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 10px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  padding: 6px 8px;
+  color: var(--text-primary);
+  transition: color var(--transition-fast);
+  border-radius: 6px;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+  color: white;
+  background: rgba(255, 255, 255, 0.03);
+  outline: none;
+}
+
+/* toggle button (mobile) */
+.toggle {
+  display: none; /* shown in small screens */
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 6px;
+  line-height: 1;
+}
+
+/* hide x by default, show bars */
+.toggle .fa-xmark {
+  display: none;
+}
+.toggle .fa-bars {
+  display: inline-block;
+}
+
+/* when open, swap icons */
+.toggle.open .fa-bars {
+  display: none;
+}
+.toggle.open .fa-xmark {
+  display: inline-block;
+}
+
+/* visually-hidden helper for screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile styles: use a more practical breakpoint (e.g., 768px) */
+@media (max-width: 768px) {
+  header {
+    padding: 1rem;
+  }
+  nav ul {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  /* when active, show nav as column, maybe absolute under header */
+  nav ul.active {
+    display: flex;
+    background: var(--bg-secondary);
+    padding: 12px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .toggle {
+    display: block;
+  }
+}
