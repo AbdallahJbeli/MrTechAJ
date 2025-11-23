@@ -1,32 +1,31 @@
-const linksMenu = document.getElementById("nav-links");
-const toggleMenu = document.getElementById("toggle");
+const navLinks = document.getElementById("nav-links");
+const toggle = document.getElementById("toggle");
 
 function openMenu() {
-  linksMenu.classList.add("active");
-  toggleMenu.classList.add("open");
-  toggleMenu.setAttribute("aria-expanded", "true");
-  toggleMenu.setAttribute("aria-label", "Close menu");
-  // update visually-hidden text
-  const vs = toggleMenu.querySelector(".visually-hidden");
+  navLinks.classList.add("active");
+  toggle.classList.add("open");
+  toggle.setAttribute("aria-expanded", "true");
+  toggle.setAttribute("aria-label", "Close menu");
+  const vs = toggle.querySelector(".visually-hidden");
   if (vs) vs.textContent = "Close menu";
 }
 
 function closeMenu() {
-  linksMenu.classList.remove("active");
-  toggleMenu.classList.remove("open");
-  toggleMenu.setAttribute("aria-expanded", "false");
-  toggleMenu.setAttribute("aria-label", "Open menu");
-  const vs = toggleMenu.querySelector(".visually-hidden");
+  navLinks.classList.remove("active");
+  toggle.classList.remove("open");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-label", "Open menu");
+  const vs = toggle.querySelector(".visually-hidden");
   if (vs) vs.textContent = "Open menu";
 }
 
-toggleMenu.addEventListener("click", () => {
-  if (linksMenu.classList.contains("active")) closeMenu();
+toggle.addEventListener("click", () => {
+  if (navLinks.classList.contains("active")) closeMenu();
   else openMenu();
 });
 
 // close when clicking a link (mobile)
-linksMenu.addEventListener("click", (e) => {
+navLinks.addEventListener("click", (e) => {
   if (e.target.tagName === "A" && window.innerWidth <= 768) {
     closeMenu();
   }
@@ -34,8 +33,8 @@ linksMenu.addEventListener("click", (e) => {
 
 // close on Escape key
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && linksMenu.classList.contains("active")) {
+  if (e.key === "Escape" && navLinks.classList.contains("active")) {
     closeMenu();
-    toggleMenu.focus();
+    toggle.focus();
   }
 });
